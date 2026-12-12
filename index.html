@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080c">
+<meta name="description" content="BUBUBUBU Animation Studios — Stories beyond imagination.">
+<title>BUBUBUBU | Animation Studios</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#08080c;--card:#12121b;--text:#f5f4fa;--muted:#9998aa;--accent:#a58bff;--pink:#ff75bd}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#08080ce8;backdrop-filter:blur(12px);z-index:10}
+.logo{font-size:20px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:28px;font-size:13px;color:#c4c2d2}
+nav a:hover{color:var(--accent)}
+.hero{min-height:620px;padding:100px 7% 90px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#805cff40;filter:blur(110px);right:8%;top:15%;pointer-events:none}
+.tag{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin-bottom:24px}
+h1{font-size:clamp(48px,9vw,105px);line-height:.99;letter-spacing:-5px;max-width:900px;position:relative}
+h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:17px;max-width:520px;line-height:1.8;margin:30px 0}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:15px 24px;border-radius:7px;font-size:14px;font-weight:700;display:inline-block}
+.primary{background:var(--accent);color:#100b20}
+.secondary{border:1px solid #ffffff30}
+section{padding:85px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:35px}
+h2{font-size:clamp(30px,5vw,48px);letter-spacing:-2px}
+.section-head p{color:var(--muted);max-width:350px;line-height:1.6}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project{min-height:260px;border-radius:12px;padding:25px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;background:var(--card);border:1px solid #ffffff0c}
+.art{position:absolute;inset:0;opacity:.85;transition:.4s}
+.project:hover .art{transform:scale(1.06)}
+.art1{background:radial-gradient(ellipse at 60% 30%,#ff85c9,transparent 40%),linear-gradient(135deg,#34174c,#15132b)}
+.art2{background:radial-gradient(ellipse at 35% 35%,#76d8ff,transparent 45%),linear-gradient(135deg,#16304a,#10121d)}
+.art3{background:radial-gradient(ellipse at 70% 40%,#b0ff99,transparent 40%),linear-gradient(135deg,#304b24,#151b19)}
+.project h3,.project small{position:relative;z-index:1}
+.project h3{font-size:24px}
+.project small{color:#ded9ed;margin-top:7px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service{padding:28px;border:1px solid #ffffff14;border-radius:10px;background:var(--card)}
+.service .num{color:var(--accent);font-size:12px;letter-spacing:2px}
+.service h3{margin:18px 0 10px;font-size:20px}
+.service p{font-size:14px;color:var(--muted);line-height:1.7}
+.about{background:linear-gradient(120deg,#171127,#0c0c13);border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.about p{color:var(--muted);line-height:1.9;max-width:720px;margin-top:20px;font-size:17px}
+.contact{text-align:center;padding:100px 7%}
+.contact p{color:var(--muted);margin:20px 0 30px}
+footer{padding:30px 7%;border-top:1px solid #ffffff15;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media(max-width:750px){header{padding:0 5%;height:65px}nav{gap:13px;font-size:11px}.hero{padding:85px 5%;min-height:550px}h1{letter-spacing:-3px}section{padding:65px 5%}.projects,.services{grid-template-columns:1fr}.project{min-height:230px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#">BUBUBUBU<span>®</span></a>
+<nav>
+<a href="#work">Projeler</a>
+<a href="#services">Stüdyo</a>
+<a href="#about">Hakkımızda</a>
+<a href="#contact">İletişim</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div class="glow"></div>
+<div class="tag">Independent Animation Studio</div>
+<h1>Stories beyond<br><span>imagination.</span></h1>
+<p>We create worlds, characters and unforgettable stories through the art of animation. Welcome to BUBUBUBU.</p>
+<div class="actions">
+<a class="btn primary" href="#work">Discover our worlds ↗</a>
+<a class="btn secondary" href="#about">Meet the studio</a>
+</div>
+</div>
+
+<section id="work">
+<div class="section-head">
+<h2>Selected Worlds.</h2>
+<p>Her fikir yeni bir evren. Hikâyelerimiz burada başlıyor.</p>
+</div>
+<div class="projects">
+<article class="project"><div class="art art1"></div><h3>Dreamscape</h3><small>2D Animation · Concept Project</small></article>
+<article class="project"><div class="art art2"></div><h3>Beyond Orbit</h3><small>3D Animation · Concept Project</small></article>
+<article class="project"><div class="art art3"></div><h3>Wild Origins</h3><small>Character Design · Concept Project</small></article>
+</div>
+</section>
+
+<section id="services">
+<div class="section-head"><h2>What we create.</h2><p>Fikirden ekrana, her aşamada yaratıcı üretim.</p></div>
+<div class="services">
+<div class="service"><span class="num">01 / 2D</span><h3>2D Animation</h3><p>Çizgi filmler, anime, karakter animasyonu ve görsel hikâye anlatımı.</p></div>
+<div class="service"><span class="num">02 / 3D</span><h3>3D Animation</h3><p>Üç boyutlu dünyalar, karakterler, sinematik sahneler ve görsel efektler.</p></div>
+<div class="service"><span class="num">03 / FILM</span><h3>Film & Series</h3><p>Özgün animasyon filmleri, diziler, evrenler ve yeni hikâyeler.</p></div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="tag">Who we are</div>
+<h2>We imagine.<br>We create. We animate.</h2>
+<p>BUBUBUBU, hayal gücünü sınırsız yaratıcı dünyalara dönüştürmek için kurulan bağımsız bir animasyon stüdyosudur. Amacımız özgün karakterler, unutulmaz hikâyeler ve her yaştan izleyiciye ulaşan yapımlar yaratmak.</p>
+</section>
+
+<section class="contact" id="contact">
+<div class="tag">Let's create something</div>
+<h2>Every great world<br>starts with an idea.</h2>
+<p>BUBUBUBU'nun yaratıcı yolculuğu daha yeni başlıyor.</p>
+<a class="btn primary" href="#work">Explore the studio ↗</a>
+</section>
+</main>
+
+<footer>
+<span>© 2026 BUBUBUBU Animation Studios</span>
+<span>Independent · Imagination · Animation</span>
+</footer>
+</body>
+</html>
