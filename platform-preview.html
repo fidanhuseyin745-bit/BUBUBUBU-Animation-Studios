@@ -120,33 +120,49 @@ footer{margin-top:50px;border-top:1px solid #ffffff20;padding:25px 0;color:var(-
 
 <footer><div class="wrap">© 2026 BUBUBUBU Animation Studios</div></footer>
 
-<div class="modal" id="modal"><div class="dialog">
-<button class="btn" onclick="closeAuth()" style="float:right;width:auto">✕</button>
-<h2 id="authTitle">BUBUBUBU'ya giriş yap</h2>
-<p class="muted">Hesabınla topluluğa katıl.</p>
-<button class="btn" onclick="provider('Google')">Google ile devam et</button>
-<button class="btn" onclick="provider('Apple')">Apple ile devam et</button>
-<button class="btn" onclick="provider('Microsoft')">Microsoft ile devam et</button>
-<button class="btn" onclick="provider('GitHub')">GitHub ile devam et</button>
-<hr style="border-color:#ffffff20;margin:18px 0">
-<label>E-posta</label><input type="email" placeholder="ornek@mail.com">
-<label>Şifre</label><input type="password" placeholder="Şifren">
-<button class="btn primary" onclick="provider('E-posta')">Devam et</button>
-<p class="note" id="authNote">Giriş sistemi henüz bağlanmadı. Firebase yapılandırması tamamlandığında etkinleşecek.</p>
-</div></div>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <button class="btn" onclick="closeAuth()" style="float:right;width:auto">✕</button>
+    <h2>BUBUBUBU hesabı</h2>
+    <p class="muted">Topluluğa katıl veya hesabına giriş yap.</p>
+
+    <button class="btn" onclick="googleLogin()">Google ile devam et</button>
+
+    <hr style="border-color:#ffffff20;margin:18px 0">
+
+    <label>E-posta</label>
+    <input id="authEmail" type="email" placeholder="ornek@mail.com" autocomplete="email">
+
+    <label>Şifre</label>
+    <input id="authPassword" type="password" placeholder="En az 6 karakter" autocomplete="current-password">
+
+    <button class="btn primary" onclick="emailLogin()">Giriş yap</button>
+    <button class="btn" onclick="emailRegister()">Hesap oluştur</button>
+    <button class="btn" onclick="resetPassword()">Şifremi unuttum</button>
+
+    <p class="note" id="authNote">Firebase bağlantısı hazırlanıyor...</p>
+  </div>
+</div>
+
+<p class="note wrap" id="accountStatus">Henüz giriş yapılmadı.</p>
+<button class="btn wrap" id="accountButton" onclick="auth()">Giriş / Kayıt</button>
 
 <script>
-function auth(){document.getElementById('modal').classList.add('open')}
-function closeAuth(){document.getElementById('modal').classList.remove('open')}
-function provider(name){document.getElementById('authNote').textContent=name+' girişi henüz yapılandırılmadı. Kimlik doğrulama bağlantısı gerekiyor.'}
 document.getElementById('filters').addEventListener('click',e=>{
  const b=e.target.closest('button[data-filter]');if(!b)return;
- document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- document.querySelectorAll('#cards .card').forEach(c=>c.style.display=b.dataset.filter==='all'||c.dataset.filter===b.dataset.filter?'':'none');
+ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');
+ document.querySelectorAll('#cards .card').forEach(c=>{
+   c.style.display=b.dataset.filter==='all'||c.dataset.category===b.dataset.filter?'':'none';
+ });
 });
 document.getElementById('sendForm').addEventListener('submit',e=>{
- e.preventDefault();document.getElementById('sendNote').textContent='Form arayüzü hazır. Gerçek gönderim özelliği henüz etkin değil.';
+ e.preventDefault();
+ document.getElementById('sendNote').textContent='Gerçek gönderim sistemi sonraki aşamada bağlanacak.';
 });
 </script>
+<script type="module" src="./firebase-auth.js"></script>
+
 </body>
 </html>
