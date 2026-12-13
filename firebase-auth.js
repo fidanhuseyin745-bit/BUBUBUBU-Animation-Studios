@@ -39,20 +39,20 @@ function closeAuth() {
 
 function updateAccount(user) {
   const status = $("accountStatus");
-  const button = $("accountButton");
+  const buttons = [$("accountButton"), $("headerAccountButton")].filter(Boolean);
 
-  if (!status || !button) return;
-
-  if (user) {
-    status.textContent = "Giriş yapıldı: " + (user.email || user.displayName || "Kullanıcı");
-    button.textContent = "Çıkış yap";
-    button.onclick = window.logout;
-    closeAuth();
-  } else {
-    status.textContent = "Henüz giriş yapılmadı.";
-    button.textContent = "Giriş / Kayıt";
-    button.onclick = window.auth;
+  if (status) {
+    status.textContent = user
+      ? "Giriş yapıldı: " + (user.email || user.displayName || "Kullanıcı")
+      : "Henüz giriş yapılmadı.";
   }
+
+  for (const button of buttons) {
+    button.textContent = user ? "Çıkış yap" : "Giriş / Kayıt";
+    button.onclick = user ? window.logout : window.auth;
+  }
+
+  if (user) closeAuth();
 }
 
 window.auth = () => {
