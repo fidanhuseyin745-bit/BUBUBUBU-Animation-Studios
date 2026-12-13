@@ -37,6 +37,41 @@ function closeAuth() {
   $("modal")?.classList.remove("open");
 }
 
+const ADMIN_API = "https://broad-star-98a0bubububu-admin-api.fidanhuseyin745.workers.dev";
+
+async function syncAdminApi(user) {
+  if (!user) {
+    window.bubuApiSession = null;
+    window.dispatchEvent(new Event("bubu-api-session"));
+    return;
+  }
+
+  try {
+    const token = await user.getIdToken();
+
+    const response = await fetch(ADMIN_API + "/api/me", {
+      method: "GET",
+      headers: { Authorization: "Bearer " + token },
+      cache: "no-store"
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    window.bubuApiSession = {
+      ok: response.ok,
+      status: response.status,
+      data
+    };
+  } catch (error) {
+    window.bubuApiSession = {
+      ok: false,
+      error: "API bağlantısı kurulamadı."
+    };
+  }
+
+  window.dispatchEvent(new Event("bubu-api-session"));
+}
+
 function updateAccount(user) {
   const status = $("accountStatus");
   const buttons = [$("accountButton"), $("headerAccountButton")].filter(Boolean);
@@ -58,6 +93,7 @@ function updateAccount(user) {
   }
 
   if (user) closeAuth();
+  void syncAdminApi(user);
 }
 
 window.auth = () => {
