@@ -272,7 +272,11 @@ document.getElementById('sendForm').addEventListener('submit',e=>{
     panel.hidden = !isOwner;
 
     const status = document.getElementById("accountStatus");
-    if (isOwner && status) status.textContent = "Kurucu hesabıyla giriş yapıldı.";
+    if (status) {
+      if (!session) status.textContent = "API oturumu henüz oluşmadı.";
+      else if (!session.ok) status.textContent = "API bağlantı/yetki hatası: " + (session.error || ("HTTP " + session.status));
+      else status.textContent = "API rolü: " + (session.data?.role || "belirsiz");
+    }
     if (isOwner) loadLists();
   });
 })();
