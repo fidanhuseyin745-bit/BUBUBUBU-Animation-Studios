@@ -148,6 +148,25 @@ footer{margin-top:50px;border-top:1px solid #ffffff20;padding:25px 0;color:var(-
 <p class="note wrap" id="accountStatus">Henüz giriş yapılmadı.</p>
 <button class="btn wrap" id="accountButton" onclick="auth()">Giriş / Kayıt</button>
 
+<section id="bubu-owner-panel" hidden style="max-width:900px;margin:28px auto;padding:22px;border:1px solid #777;border-radius:16px">
+  <h2>Kurucu Yönetim Paneli</h2>
+  <p>Bu alan yalnızca Kurucu hesabına açıktır.</p>
+
+  <h3>Yönetici ekle</h3>
+  <label for="bubu-admin-uid">Kullanıcı Firebase UID</label>
+  <input id="bubu-admin-uid" type="text" placeholder="Kullanıcı UID">
+  <button class="btn primary" id="bubu-add-admin">Yönetici olarak ekle</button>
+
+  <h3>Yöneticiler</h3>
+  <div id="bubu-admin-list">Yükleniyor...</div>
+
+  <h3>Üyeler</h3>
+  <div id="bubu-user-list">Yükleniyor...</div>
+  <p id="bubu-panel-note" role="status"></p>
+  <button class="btn" id="bubu-refresh">Listeleri yenile</button>
+</section>
+
+
 <script>
 document.getElementById('filters').addEventListener('click',e=>{
  const b=e.target.closest('button[data-filter]');if(!b)return;
@@ -163,25 +182,100 @@ document.getElementById('sendForm').addEventListener('submit',e=>{
 });
 </script>
 
-<script id="bubu-role-diagnostic">
-window.addEventListener('bubu-api-session', () => {
-  const status = document.getElementById('accountStatus');
-  const session = window.bubuApiSession;
-  if (!status || !session) return;
 
-  if (!session.ok) {
-    status.textContent = 'API bağlantı hatası: ' + (session.error || 'Bilinmeyen hata');
-    return;
+
+
+<script id="bubu-owner-panel-script">
+(() => {
+  const panel = document.getElementById("bubu-owner-panel");
+  const note = document.getElementById("bubu-panel-note");
+  const adminList = document.getElementById("bubu-admin-list");
+  const userList = document.getElementById("bubu-user-list");
+
+  function showRows(target, rows, adminMode) {
+    target.replaceChildren();
+    if (!rows.length) {
+      target.textContent = "Kayıt bulunamadı.";
+      return;
+    }
+
+    for (const item of rows) {
+      const line = document.createElement("div");
+      line.style.cssText = "padding:10px;border-bottom:1px solid #888;overflow-wrap:anywhere";
+      const label = document.createElement("span");
+      label.textContent = item.uid + " — " + item.role;
+      line.append(label);
+
+      if (adminMode) {
+        const button = document.createElement("button");
+        button.className = "btn";
+        button.textContent = "Yöneticiliği kaldır";
+        button.style.marginLeft = "10px";
+        button.addEventListener("click", async () => {
+          if (!confirm("Bu kullanıcının yöneticiliği kaldırılsın mı?")) return;
+          try {
+            await window.bubuApiRequest(
+              "/api/admins/" + encodeURIComponent(item.uid),
+              { method: "DELETE" }
+            );
+            await loadLists();
+          } catch (error) {
+            note.textContent = error.message;
+          }
+        });
+        line.append(button);
+      }
+      target.append(line);
+    }
   }
 
-  const role = session.data?.role || 'unknown';
-  const labels = {
-    owner: 'KURUCU (OWNER)',
-    admin: 'YÖNETİCİ (ADMIN)',
-    member: 'ÜYE (MEMBER)'
-  };
-  status.textContent = 'Hesap yetkisi: ' + (labels[role] || role);
-});
+  async function loadLists() {
+    note.textContent = "Listeler yükleniyor...";
+    try {
+      const [admins, users] = await Promise.all([
+        window.bubuApiRequest("/api/admins"),
+        window.bubuApiRequest("/api/users")
+      ]);
+      showRows(adminList, admins.admins || [], true);
+      showRows(userList, users.users || [], false);
+      note.textContent = "Listeler güncellendi.";
+    } catch (error) {
+      note.textContent = "Hata: " + error.message;
+    }
+  }
+
+  document.getElementById("bubu-add-admin").addEventListener("click", async () => {
+    const input = document.getElementById("bubu-admin-uid");
+    const uid = input.value.trim();
+    if (!uid) {
+      note.textContent = "Önce kullanıcı UID gir.";
+      return;
+    }
+    try {
+      await window.bubuApiRequest("/api/admins", {
+        method: "POST",
+        body: JSON.stringify({ uid })
+      });
+      input.value = "";
+      note.textContent = "Yönetici eklendi.";
+      await loadLists();
+    } catch (error) {
+      note.textContent = "Hata: " + error.message;
+    }
+  });
+
+  document.getElementById("bubu-refresh").addEventListener("click", loadLists);
+
+  window.addEventListener("bubu-api-session", () => {
+    const session = window.bubuApiSession;
+    const isOwner = !!(session && session.ok && session.data?.role === "owner");
+    panel.hidden = !isOwner;
+
+    const status = document.getElementById("accountStatus");
+    if (isOwner && status) status.textContent = "Kurucu hesabıyla giriş yapıldı.";
+    if (isOwner) loadLists();
+  });
+})();
 </script>
 
 <script type="module" src="./firebase-auth.js"></script>

@@ -39,6 +39,26 @@ function closeAuth() {
 
 const ADMIN_API = "https://broad-star-98a0bubububu-admin-api.fidanhuseyin745.workers.dev";
 
+window.bubuApiRequest = async (path, options = {}) => {
+  const user = authInstance.currentUser;
+  if (!user) throw new Error("Giriş gerekli.");
+
+  const token = await user.getIdToken();
+  const response = await fetch(ADMIN_API + path, {
+    ...options,
+    headers: {
+      Authorization: "Bearer " + token,
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+      ...(options.headers || {})
+    },
+    cache: "no-store"
+  });
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "API isteği başarısız.");
+  return data;
+};
+
 async function syncAdminApi(user) {
   if (!user) {
     window.bubuApiSession = null;
