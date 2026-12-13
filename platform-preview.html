@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>BUBUBUBU | Animasyon Evreni</title>
+<style>
+:root{--bg:#090914;--panel:#17172a;--text:#f7f5ff;--muted:#aaa8c0;--purple:#a78bfa;--pink:#f472b6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;background:#090914ed;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff18;z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}
+.logo{font-size:22px;font-weight:950}.logo span{color:var(--purple)}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit}
+.btn{padding:11px 16px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0c;color:white}
+.primary{background:linear-gradient(120deg,var(--purple),var(--pink));color:#160d28;border:0;font-weight:bold}
+.hero{padding:85px 0 65px}
+.eyebrow{color:var(--purple);letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,8vw,78px);line-height:1;letter-spacing:-3px;margin:20px 0}
+h1 span{color:var(--purple)}
+.hero p,.muted{color:var(--muted);line-height:1.8;max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+section{padding:35px 0}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+h2{font-size:30px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid #ffffff18;border-radius:16px;overflow:hidden}
+.poster{height:190px;display:grid;place-items:center;font-size:55px}
+.p1{background:radial-gradient(circle at 65% 30%,#f9a8d4,#6d28d9,#17112f)}
+.p2{background:radial-gradient(circle at 35% 35%,#67e8f9,#155e75,#10172e)}
+.p3{background:radial-gradient(circle at 65% 35%,#bef264,#166534,#14251b)}
+.p4{background:radial-gradient(circle at 35% 35%,#fdba74,#9a3412,#27152a)}
+.p5{background:radial-gradient(circle at 65% 30%,#c4b5fd,#4338ca,#15152e)}
+.p6{background:radial-gradient(circle at 45% 35%,#fda4af,#9f1239,#21132b)}
+.info{padding:16px}.info h3{margin:0 0 8px}.info p{color:var(--muted);font-size:13px;line-height:1.6}
+.meta{color:#c7bde0;font-size:12px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid #ffffff25;border-radius:30px;background:transparent;color:white;padding:9px 15px}
+.chip.active{background:#a78bfa30;border-color:var(--purple)}
+.feature{padding:30px;border-radius:18px;background:linear-gradient(120deg,#38245c,#17172a,#123442);min-height:210px;display:flex;flex-direction:column;justify-content:end}
+.feature p{color:#ddd4ef;max-width:600px;line-height:1.7}
+.upload{background:var(--panel);border:1px solid #ffffff20;border-radius:16px;padding:25px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:block;font-size:13px;margin-bottom:7px;color:#d8d2e8}
+input,textarea,select{width:100%;padding:12px;border-radius:9px;border:1px solid #ffffff25;background:#0c0c19;color:white}
+textarea{min-height:100px}.full{grid-column:1/-1}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:15px}
+footer{margin-top:50px;border-top:1px solid #ffffff20;padding:25px 0;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;place-items:center;padding:15px}
+.modal.open{display:grid}.dialog{width:min(420px,100%);background:#19192d;border:1px solid #ffffff25;border-radius:17px;padding:24px}
+.dialog input{margin:7px 0 14px}.dialog button{width:100%;margin:5px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.links{gap:10px;font-size:12px}.hero{padding-top:60px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.full{grid-column:auto}.heading{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#">BUBUBUBU<span>®</span></a>
+<div class="links"><a href="#home">Ana sayfa</a><a href="#discover">Keşfet</a><a href="#submit">Animasyon gönder</a></div>
+<button class="btn primary" onclick="auth()">Giriş / Kayıt</button>
+</nav></div></header>
+
+<main class="wrap" id="home">
+<div class="hero">
+<div class="eyebrow">BUBUBUBU ANIMATION COMMUNITY</div>
+<h1>Hayal et.<br><span>Keşfet. Paylaş.</span></h1>
+<p>Animasyon dünyalarının buluşma noktası. Yeni hikâyeler keşfet, kısa filmleri izle ve kendi animasyonunu toplulukla paylaş.</p>
+<div class="actions"><a class="btn primary" href="#discover">Keşfetmeye başla ↗</a><a class="btn" href="#submit">Animasyonunu gönder</a></div>
+</div>
+
+<section id="featured">
+<div class="heading"><h2>Öne çıkan animasyonlar</h2><span class="meta">BUBUBU seçkisi</span></div>
+<div class="grid">
+<article class="card"><div class="poster p1">🌌</div><div class="info"><h3>Dreamscape</h3><p>Rüyalarla gerçeklerin kesiştiği fantastik evren.</p><span class="meta">2D · Fantastik</span></div></article>
+<article class="card"><div class="poster p2">🚀</div><div class="info"><h3>Beyond Orbit</h3><p>Uzak galaksilerde geçen bilim kurgu konsepti.</p><span class="meta">3D · Bilim kurgu</span></div></article>
+<article class="card"><div class="poster p3">🌿</div><div class="info"><h3>Wild Origins</h3><p>Doğanın içinde başlayan yepyeni macera.</p><span class="meta">Karakter · Macera</span></div></article>
+</div>
+</section>
+
+<section id="discover">
+<div class="heading"><h2>Keşfet</h2><span class="meta">Yeni yayımlananlar</span></div>
+<div class="chips" id="filters">
+<button class="chip active" data-filter="all">Tümü</button>
+<button class="chip" data-filter="2D">2D</button>
+<button class="chip" data-filter="3D">3D</button>
+<button class="chip" data-filter="Anime">Anime</button>
+<button class="chip" data-filter="Kısa film">Kısa film</button>
+<button class="chip" data-filter="VFX">VFX</button>
+</div>
+<div class="grid" id="cards">
+<article class="card" data-category="Anime"><div class="poster p4">🦊</div><div class="info"><h3>Ay Işığı Günlükleri</h3><p>Gizemli bir kasabada başlayan hikâye.</p><span class="meta">Anime</span></div></article>
+<article class="card" data-category="Kısa film"><div class="poster p5">🪐</div><div class="info"><h3>Son İstasyon</h3><p>Kısa bir yolculuğun büyük hikâyesi.</p><span class="meta">Kısa film</span></div></article>
+<article class="card" data-category="3D"><div class="poster p6">🐉</div><div class="info"><h3>Gölgelerin Çağı</h3><p>Fantastik dünyanın karakter tasarımları.</p><span class="meta">3D</span></div></article>
+</div>
+<p class="note">Bunlar örnek içeriklerdir. Gerçek kullanıcı gönderileri veritabanı bağlantısından sonra gösterilecek.</p>
+</section>
+
+<section><div class="feature"><div class="eyebrow">BUBUBU KISA VİDEO</div><h2>Bir dakikada yeni bir evren.</h2><p>Reels benzeri dikey animasyon akışı bu platformun sonraki aşamasında eklenecek.</p><a class="btn primary" href="#submit" style="width:max-content">Animasyon gönder</a></div></section>
+
+<section id="submit">
+<div class="heading"><h2>Animasyon gönder</h2></div>
+<div class="upload">
+<p class="muted">Çalışmanı incelemeye göndermek için bilgileri doldur.</p>
+<form id="sendForm">
+<div class="full"><label>Başlık</label><input required maxlength="90" placeholder="Animasyonunun adı"></div>
+<div><label>Kategori</label><select required><option value="">Seç</option><option>2D</option><option>3D</option><option>Anime</option><option>Kısa film</option><option>VFX</option><option>Diğer</option></select></div>
+<div><label>Kapak görseli</label><input type="file" accept="image/*"></div>
+<div class="full"><label>Video dosyası</label><input type="file" accept="video/*"></div>
+<div class="full"><label>Açıklama</label><textarea required maxlength="1500" placeholder="Animasyonunu anlat..."></textarea></div>
+<div class="full"><button class="btn primary" type="submit">İncelemeye gönder</button></div>
+</form>
+<p class="note" id="sendNote">Önemli: Bu ilk sürümde form yalnızca arayüzdür. Video yüklenmez ve başvuru kaydedilmez. Gerçek yükleme için güvenli depolama ve kullanıcı hesabı bağlantısı gerekiyor.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 BUBUBUBU Animation Studios</div></footer>
+
+<div class="modal" id="modal"><div class="dialog">
+<button class="btn" onclick="closeAuth()" style="float:right;width:auto">✕</button>
+<h2 id="authTitle">BUBUBUBU'ya giriş yap</h2>
+<p class="muted">Hesabınla topluluğa katıl.</p>
+<button class="btn" onclick="provider('Google')">Google ile devam et</button>
+<button class="btn" onclick="provider('Apple')">Apple ile devam et</button>
+<button class="btn" onclick="provider('Microsoft')">Microsoft ile devam et</button>
+<button class="btn" onclick="provider('GitHub')">GitHub ile devam et</button>
+<hr style="border-color:#ffffff20;margin:18px 0">
+<label>E-posta</label><input type="email" placeholder="ornek@mail.com">
+<label>Şifre</label><input type="password" placeholder="Şifren">
+<button class="btn primary" onclick="provider('E-posta')">Devam et</button>
+<p class="note" id="authNote">Giriş sistemi henüz bağlanmadı. Firebase yapılandırması tamamlandığında etkinleşecek.</p>
+</div></div>
+
+<script>
+function auth(){document.getElementById('modal').classList.add('open')}
+function closeAuth(){document.getElementById('modal').classList.remove('open')}
+function provider(name){document.getElementById('authNote').textContent=name+' girişi henüz yapılandırılmadı. Kimlik doğrulama bağlantısı gerekiyor.'}
+document.getElementById('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-filter]');if(!b)return;
+ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('#cards .card').forEach(c=>c.style.display=b.dataset.filter==='all'||c.dataset.filter===b.dataset.filter?'':'none');
+});
+document.getElementById('sendForm').addEventListener('submit',e=>{
+ e.preventDefault();document.getElementById('sendNote').textContent='Form arayüzü hazır. Gerçek gönderim özelliği henüz etkin değil.';
+});
+</script>
+</body>
+</html>
