@@ -162,6 +162,28 @@ document.getElementById('sendForm').addEventListener('submit',e=>{
  document.getElementById('sendNote').textContent='Gerçek gönderim sistemi sonraki aşamada bağlanacak.';
 });
 </script>
+
+<script id="bubu-role-diagnostic">
+window.addEventListener('bubu-api-session', () => {
+  const status = document.getElementById('accountStatus');
+  const session = window.bubuApiSession;
+  if (!status || !session) return;
+
+  if (!session.ok) {
+    status.textContent = 'API bağlantı hatası: ' + (session.error || 'Bilinmeyen hata');
+    return;
+  }
+
+  const role = session.data?.role || 'unknown';
+  const labels = {
+    owner: 'KURUCU (OWNER)',
+    admin: 'YÖNETİCİ (ADMIN)',
+    member: 'ÜYE (MEMBER)'
+  };
+  status.textContent = 'Hesap yetkisi: ' + (labels[role] || role);
+});
+</script>
+
 <script type="module" src="./firebase-auth.js"></script>
 
 </body>
