@@ -48,6 +48,11 @@ function updateAccount(user) {
   }
 
   for (const button of buttons) {
+    if (button.id === "headerAccountButton") {
+      button.hidden = !!user;
+      continue;
+    }
+
     button.textContent = user ? "Çıkış yap" : "Giriş / Kayıt";
     button.onclick = user ? window.logout : window.auth;
   }
