@@ -24,21 +24,48 @@ const app = initializeApp(firebaseConfig);
 const authInstance = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-const note = () => document.getElementById("authNote");
-const email = () => document.getElementById("authEmail").value.trim();
-const password = () => document.getElementById("authPassword").value;
+const $ = id => document.getElementById(id);
+const note = () => $("authNote");
+const email = () => $("authEmail").value.trim();
+const password = () => $("authPassword").value;
 
 function message(text) {
-  note().textContent = text;
+  if (note()) note().textContent = text;
 }
 
-window.auth = () => document.getElementById("modal").classList.add("open");
-window.closeAuth = () => document.getElementById("modal").classList.remove("open");
+function closeAuth() {
+  $("modal")?.classList.remove("open");
+}
+
+function updateAccount(user) {
+  const status = $("accountStatus");
+  const button = $("accountButton");
+
+  if (!status || !button) return;
+
+  if (user) {
+    status.textContent = "Giriş yapıldı: " + (user.email || user.displayName || "Kullanıcı");
+    button.textContent = "Çıkış yap";
+    button.onclick = window.logout;
+    closeAuth();
+  } else {
+    status.textContent = "Henüz giriş yapılmadı.";
+    button.textContent = "Giriş / Kayıt";
+    button.onclick = window.auth;
+  }
+}
+
+window.auth = () => {
+  if (authInstance.currentUser) return;
+  $("modal")?.classList.add("open");
+};
+
+window.closeAuth = closeAuth;
 
 window.googleLogin = async () => {
   try {
     await signInWithPopup(authInstance, googleProvider);
-    window.closeAuth();
+    closeAuth();
   } catch (error) {
     message("Google giriş hatası: " + error.message);
   }
@@ -47,7 +74,7 @@ window.googleLogin = async () => {
 window.emailLogin = async () => {
   try {
     await signInWithEmailAndPassword(authInstance, email(), password());
-    window.closeAuth();
+    closeAuth();
   } catch (error) {
     message("Giriş başarısız: " + error.message);
   }
@@ -55,9 +82,9 @@ window.emailLogin = async () => {
 
 window.emailRegister = async () => {
   try {
-    await createUserWithEmailAndPassword(authInstance, email(), password());
-    message("Hesabın oluşturuldu!");
-    window.closeAuth();
+    const result = await createUserWithEmailAndPassword(authInstance, email(), password());
+    message("Hesabın oluşturuldu: " + result.user.email);
+    closeAuth();
   } catch (error) {
     message("Kayıt başarısız: " + error.message);
   }
@@ -77,18 +104,11 @@ window.resetPassword = async () => {
 };
 
 window.logout = async () => {
-  await signOut(authInstance);
+  try {
+    await signOut(authInstance);
+  } catch (error) {
+    message("Çıkış başarısız: " + error.message);
+  }
 };
 
-onAuthStateChanged(authInstance, user => {
-  const status = document.getElementById("accountStatus");
-  if (user) {
-    status.textContent = "Giriş yapıldı: " + (user.email || user.displayName);
-    document.getElementById("accountButton").textContent = "Çıkış yap";
-    document.getElementById("accountButton").onclick = window.logout;
-  } else {
-    status.textContent = "Henüz giriş yapılmadı.";
-    document.getElementById("accountButton").textContent = "Giriş / Kayıt";
-    document.getElementById("accountButton").onclick = window.auth;
-  }
-});
+onAuthStateChanged(authInstance, updateAccount);
