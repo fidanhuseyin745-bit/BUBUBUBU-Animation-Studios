@@ -152,10 +152,10 @@ footer{margin-top:50px;border-top:1px solid #ffffff20;padding:25px 0;color:var(-
   <h2>Kurucu Yönetim Paneli</h2>
   <p>Bu alan yalnızca Kurucu hesabına açıktır.</p>
 
-  <h3>Yönetici ekle</h3>
-  <label for="bubu-admin-uid">Kullanıcı Firebase UID</label>
-  <input id="bubu-admin-uid" type="text" placeholder="Kullanıcı UID">
-  <button class="btn primary" id="bubu-add-admin">Yönetici olarak ekle</button>
+  <h3>İsimle yönetici ekle</h3>
+  <label for="bubu-admin-search">Üyenin görünen adı</label>
+  <input id="bubu-admin-search" type="search" placeholder="İsim yazarak üye ara">
+  <div id="bubu-search-results">Aramak için üyenin adını yaz.</div>
 
   <h3>Yöneticiler</h3>
   <div id="bubu-admin-list">Yükleniyor...</div>
@@ -191,6 +191,60 @@ document.getElementById('sendForm').addEventListener('submit',e=>{
   const note = document.getElementById("bubu-panel-note");
   const adminList = document.getElementById("bubu-admin-list");
   const userList = document.getElementById("bubu-user-list");
+  const searchInput = document.getElementById("bubu-admin-search");
+  const searchResults = document.getElementById("bubu-search-results");
+  let memberRows = [];
+
+  function renderSearchResults() {
+    const query = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+    searchResults.replaceChildren();
+    if (!query) {
+      searchResults.textContent = "Aramak için üyenin adını yaz.";
+      return;
+    }
+
+    const matches = memberRows.filter(item =>
+      String(item.display_name || "").toLocaleLowerCase("tr-TR").includes(query)
+    );
+
+    if (!matches.length) {
+      searchResults.textContent = "Eşleşen üye bulunamadı. Üyenin platforma en az bir kez giriş yapmış olması gerekir.";
+      return;
+    }
+
+    for (const item of matches) {
+      const line = document.createElement("div");
+      line.style.cssText = "padding:10px;border-bottom:1px solid #888;overflow-wrap:anywhere";
+      const label = document.createElement("span");
+      label.textContent = item.display_name + " — " + item.role + " (…" + item.uid.slice(-6) + ")";
+      line.append(label);
+
+      if (item.role !== "admin") {
+        const button = document.createElement("button");
+        button.className = "btn primary";
+        button.textContent = "Yönetici yap";
+        button.style.marginLeft = "10px";
+        button.addEventListener("click", async () => {
+          if (!confirm(item.display_name + " adlı üyeyi yönetici yapmak istiyor musun?")) return;
+          try {
+            await window.bubuApiRequest("/api/admins", {
+              method: "POST",
+              body: JSON.stringify({ uid: item.uid })
+            });
+            note.textContent = "Yönetici eklendi.";
+            await loadLists();
+          } catch (error) {
+            note.textContent = "Hata: " + error.message;
+          }
+        });
+        line.append(button);
+      }
+      searchResults.append(line);
+    }
+  }
+
+  searchInput.addEventListener("input", renderSearchResults);
+
 
   function showRows(target, rows, adminMode) {
     target.replaceChildren();
@@ -237,32 +291,14 @@ document.getElementById('sendForm').addEventListener('submit',e=>{
         window.bubuApiRequest("/api/users")
       ]);
       showRows(adminList, admins.admins || [], true);
-      showRows(userList, users.users || [], false);
+      memberRows = users.users || [];
+      showRows(userList, memberRows, false);
+      renderSearchResults();
       note.textContent = "Listeler güncellendi.";
     } catch (error) {
       note.textContent = "Hata: " + error.message;
     }
   }
-
-  document.getElementById("bubu-add-admin").addEventListener("click", async () => {
-    const input = document.getElementById("bubu-admin-uid");
-    const uid = input.value.trim();
-    if (!uid) {
-      note.textContent = "Önce kullanıcı UID gir.";
-      return;
-    }
-    try {
-      await window.bubuApiRequest("/api/admins", {
-        method: "POST",
-        body: JSON.stringify({ uid })
-      });
-      input.value = "";
-      note.textContent = "Yönetici eklendi.";
-      await loadLists();
-    } catch (error) {
-      note.textContent = "Hata: " + error.message;
-    }
-  });
 
   document.getElementById("bubu-refresh").addEventListener("click", loadLists);
 
